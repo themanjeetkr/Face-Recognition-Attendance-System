@@ -1,0 +1,170 @@
+============================================================
+  VIVA QUESTIONS - Face Recognition Attendance System
+============================================================
+
+------------------------------------------------------------
+1. GENERAL / INTRODUCTION
+------------------------------------------------------------
+Q1. What is the objective of your project?
+A1. To automate the attendance marking process using face recognition technology, eliminating manual roll calls and reducing proxy attendance.
+
+Q2. What technologies/libraries have you used?
+A2. Python, OpenCV (cv2), Tkinter, Pandas, NumPy, PIL (Pillow).
+
+Q3. Why did you choose Python for this project?
+A3. Python has rich libraries for image processing (OpenCV), GUI (Tkinter), and data handling (Pandas), making it ideal for this project.
+
+Q4. What is the workflow of your project?
+A4. Register face images → Load known faces → Detect faces via webcam → Match detected face with stored faces → Mark attendance in CSV.
+
+------------------------------------------------------------
+2. FACE DETECTION
+------------------------------------------------------------
+Q5. What is the difference between face detection and face recognition?
+A5. Face detection locates faces in an image (where is the face). Face recognition identifies whose face it is (who is this person).
+
+Q6. What algorithm do you use for face detection?
+A6. Haar Cascade Classifier (haarcascade_frontalface_default.xml) provided by OpenCV.
+
+Q7. What is a Haar Cascade Classifier?
+A7. It is a machine learning-based object detection method that uses Haar-like features trained on positive and negative images to detect objects (faces) in real-time.
+
+Q8. What does detectMultiScale() do?
+A8. It detects objects (faces) at multiple scales in the image. Parameters:
+   - scaleFactor (1.1-1.3): How much image size is reduced at each scale.
+   - minNeighbors (3-6): How many neighbors each candidate rectangle should have to retain it.
+   - minSize: Minimum face size to detect.
+
+Q9. Why do you convert the image to grayscale before detection?
+A9. Haar Cascade works on grayscale images. Color info is not needed for face detection, and grayscale reduces computation.
+
+Q10. What are Haar-like features?
+A10. They are rectangular features (edge, line, four-rectangle) that capture intensity differences in image regions, used to distinguish face from non-face areas.
+
+------------------------------------------------------------
+3. FACE RECOGNITION / MATCHING
+------------------------------------------------------------
+Q11. What method do you use for face matching?
+A11. Template Matching using cv2.matchTemplate() with TM_CCOEFF_NORMED method.
+
+Q12. What is cv2.matchTemplate()?
+A12. It slides a template image over the input image and computes a similarity score at each position. TM_CCOEFF_NORMED gives a normalized correlation coefficient (-1 to 1).
+
+Q13. What is the threshold value and why is it 0.7?
+A13. The threshold is 0.7 (70% similarity). If the match score >= 0.7, the face is considered recognized. This balances between false positives and false negatives.
+
+Q14. What are the limitations of template matching for face recognition?
+A14. It is sensitive to lighting changes, pose variations, scaling, and expression changes. More advanced methods like LBPH, Eigenfaces, or deep learning (dlib, FaceNet) are more robust.
+
+Q15. What other face recognition methods could you use?
+A15. - LBPH (Local Binary Patterns Histograms)
+     - Eigenfaces (PCA-based)
+     - Fisherfaces (LDA-based)
+     - Deep learning: dlib, FaceNet, DeepFace
+
+Q16. Why do you resize face images to 100x100?
+A16. To ensure all face images have the same dimensions, which is required for template matching comparison.
+
+------------------------------------------------------------
+4. OPENCV
+------------------------------------------------------------
+Q17. What is OpenCV?
+A17. Open Source Computer Vision Library - a library for real-time computer vision, image processing, and machine learning.
+
+Q18. What does cv2.VideoCapture(0) do?
+A18. It opens the default webcam (index 0) for capturing video frames.
+
+Q19. What is CAP_DSHOW?
+A19. DirectShow - a Windows-specific video capture API that provides faster camera initialization and better compatibility on Windows.
+
+Q20. What does cv2.imread() do?
+A20. Reads an image from file. IMREAD_GRAYSCALE flag reads it as a single-channel grayscale image.
+
+Q21. What does cv2.imwrite() do?
+A21. Saves an image to a file in the specified format (JPG, PNG, etc.).
+
+Q22. What does cv2.cvtColor() do?
+A22. Converts an image from one color space to another (e.g., BGR to RGB, BGR to GRAY).
+
+Q23. Why convert BGR to RGB for display in Tkinter?
+A23. OpenCV uses BGR format by default, but Tkinter/PIL expects RGB format. Without conversion, colors appear swapped.
+
+------------------------------------------------------------
+5. GUI (TKINTER)
+------------------------------------------------------------
+Q24. What is Tkinter?
+A24. Tkinter is Python's standard built-in library for creating graphical user interfaces (GUIs).
+
+Q25. What GUI components have you used?
+A25. Tk (root window), Canvas (camera display), Listbox (attendance list), Label, Button, LabelFrame, Toplevel (popup window), simpledialog, messagebox.
+
+Q26. What does root.after(10, update_frame) do?
+A26. It schedules the update_frame function to run after 10 milliseconds, creating a loop that continuously updates the camera feed without blocking the GUI.
+
+Q27. What is a Toplevel window?
+A27. A popup window that is separate from the main root window, used here for the registration interface.
+
+Q28. Why use ImageTk.PhotoImage?
+A28. Tkinter's Canvas cannot directly display OpenCV/NumPy arrays. PIL converts the array to an image, and ImageTk.PhotoImage converts it to a Tkinter-compatible format.
+
+------------------------------------------------------------
+6. DATA HANDLING
+------------------------------------------------------------
+Q29. How do you store attendance data?
+A29. In a CSV file (Attendance.csv) with columns: Roll No, Name, Date, Time.
+
+Q30. What is Pandas and why is it used?
+A30. Pandas is a data analysis library. It is used to read/write CSV files and filter attendance records by date.
+
+Q31. How do you prevent duplicate attendance entries?
+A31. Using a set (marked_today) that stores roll numbers already marked. Before marking, we check if the roll number is already in the set.
+
+Q32. What is the naming convention for stored face images?
+A32. {rollno}_{name}_{imagenumber}.jpg — e.g., 23_manjeet_1.jpg
+
+Q33. How many images are captured per person during registration?
+A33. 5 images to provide multiple face samples for better recognition accuracy.
+
+------------------------------------------------------------
+7. PROJECT STRUCTURE
+------------------------------------------------------------
+Q34. What files does your project contain?
+A34. - attendance_gui.py: Main GUI application with attendance and registration
+     - register_person.py: Standalone face registration script
+     - Attendance.csv: Attendance records
+     - Images/: Folder containing face images
+
+Q35. What happens when the program starts?
+A35. It loads known faces from the Images folder, initializes the GUI, opens the webcam, and starts detecting/recognizing faces.
+
+------------------------------------------------------------
+8. IMPROVEMENTS / ADVANCED
+------------------------------------------------------------
+Q36. How can you improve this project?
+A36. - Use LBPH or deep learning for better accuracy
+     - Add database (MySQL/SQLite) instead of CSV
+     - Add admin login for security
+     - Add email/SMS notifications
+     - Deploy as a web app using Flask/Django
+     - Add anti-spoofing (liveness detection)
+
+Q37. What is liveness detection?
+A37. A technique to determine if the face in front of the camera is a real person or a photo/video, preventing spoofing attacks.
+
+Q38. Can this system work with multiple cameras?
+A38. Yes, by changing VideoCapture index (0, 1, 2...) for different cameras.
+
+Q39. What are the limitations of your project?
+A39. - Template matching is not robust to lighting/pose changes
+     - Requires good lighting conditions
+     - Cannot handle large databases efficiently
+     - No anti-spoofing mechanism
+     - Single camera support in current implementation
+
+Q40. What is the time complexity of face matching?
+A40. O(N × M) where N is number of known persons and M is number of stored images per person, since we compare against each stored face.
+
+============================================================
+                     ALL THE BEST!
+============================================================
+
