@@ -23,10 +23,12 @@ def load_known_faces():
     known_faces = {}
     for filename in os.listdir(images_folder):
         if filename.endswith(".jpg"):
-            try:
-                rollno, name, _ = os.path.splitext(filename)[0].split("_")
-            except ValueError:
+            parts = os.path.splitext(filename)[0].split("_")
+            if len(parts) < 3:
                 continue
+            rollno = parts[0].strip()
+            name = parts[1].strip()
+            # parts[2:] are image number(s), ignored
             img = cv2.imread(os.path.join(images_folder, filename), cv2.IMREAD_GRAYSCALE)
             if img is not None:
                 img = cv2.resize(img, (100, 100))
@@ -206,6 +208,12 @@ def update_frame():
             canvas.itemconfig(canvas_img_id,image=frame_imgtk)
 
         root.after(10, update_frame)
+
+# ----------------- Buttons -----------------
+ttk.Button(button_frame, text="Start Attendance", command=start_attendance, width=20).pack(pady=5)
+ttk.Button(button_frame, text="Stop Attendance", command=stop_attendance, width=20).pack(pady=5)
+ttk.Button(button_frame, text="Register New Person", command=register_new_person, width=20).pack(pady=5)
+ttk.Button(button_frame, text="Exit", command=exit_program, width=20).pack(pady=5)
 
 # ----------------- Start -----------------
 start_attendance()
